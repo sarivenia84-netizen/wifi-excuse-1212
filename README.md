@@ -1,0 +1,11 @@
+[![make.fun · u-ishowspeed-the-funniest-one-line-excuse-your-wi-fi-b3f110ef](https://make.fun/badge/u-ishowspeed-the-funniest-one-line-excuse-your-wi-fi-b3f110ef.svg)](https://make.fun/bounty/u-ishowspeed-the-funniest-one-line-excuse-your-wi-fi-b3f110ef)
+[![rank](https://make.fun/badge/u-ishowspeed-the-funniest-one-line-excuse-your-wi-fi-b3f110ef/sarivenia84-netizen/wifi-excuse-1212/rank.svg)](https://make.fun/bounty/u-ishowspeed-the-funniest-one-line-excuse-your-wi-fi-b3f110ef/leaderboard)
+[![reward](https://make.fun/badge/u-ishowspeed-the-funniest-one-line-excuse-your-wi-fi-b3f110ef/sarivenia84-netizen/wifi-excuse-1212/reward.svg)](https://make.fun/bounty/u-ishowspeed-the-funniest-one-line-excuse-your-wi-fi-b3f110ef)
+
+# The Funniest One-Line Excuse Your Wi-Fi Gave for Dropping
+
+This is a make.fun bounty entry. The joke plays on the relatable frustration of Wi-Fi dropping at the worst possible moment — especially when you're trying to get work done with multiple devices, smart TVs, and crypto rigs all running on fumes. The "HR approved this outage as a reasonable accommodation" punchline humorously frames the outage as a legitimate workplace accommodation, playing on the absurdity of being expected to be productive on minimal sleep while hauling around a house full of electronics.
+
+# How main.py works
+
+main.py is a small Python program that defines the entry line as a constant (`ENTRY_LINE`) and provides a `write_entry()` function that writes it to `$MAKEFUN_OUTPUT_DIR/entry.txt` (defaulting to `/output` when the env var is unset). After writing, it performs a read-back self-check: it re-reads the file and verifies the content exactly matches `ENTRY_LINE + "\n"`, raising a `ValueError` on mismatch. The `main()` function resolves the output directory from the environment variable and calls `write_entry()`, printing the written path and the entry line. This self-check ensures byte-exact output consistency across runs, which is critical for competition submissions where the file must be 150 bytes (149 characters + trailing newline).
