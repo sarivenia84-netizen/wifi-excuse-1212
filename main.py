@@ -32,9 +32,22 @@ def write_entry(output_dir: str) -> str:
     return entry_path
 
 
+def parse_args():
+    import argparse
+    parser = argparse.ArgumentParser(description="make.fun entry writer")
+    parser.add_argument(
+        "--output-dir",
+        default=None,
+        help="Override the output directory (env var MAKEFUN_OUTPUT_DIR is still checked as fallback)",
+    )
+    return parser.parse_args()
+
+
 def main():
     import os
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    args = parse_args()
+    # --output-dir overrides env var, but env var is still used as default
+    output_dir = args.output_dir or os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     written = write_entry(output_dir)
     print(f"Entry written to: {written}")
     print(f"Entry line: {ENTRY_LINE!r}")
